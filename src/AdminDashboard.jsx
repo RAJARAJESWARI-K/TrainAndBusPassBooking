@@ -8,7 +8,7 @@ function AdminDashboard({ handleLogout }) {
 
   const fetchApplications = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/applications/all');
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/applications/all`);
       setApplications(res.data);
     } catch (error) {
       console.error(error);
@@ -23,7 +23,7 @@ function AdminDashboard({ handleLogout }) {
 
   const handleUpdateStatus = async (id, status) => {
     try {
-      await axios.put(`http://localhost:5000/api/applications/update-status/${id}`, { status });
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/applications/update-status/${id}`, { status });
       fetchApplications(); // Refresh list
     } catch (error) {
       console.error(error);

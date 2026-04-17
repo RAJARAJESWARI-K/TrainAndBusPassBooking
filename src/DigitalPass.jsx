@@ -15,7 +15,7 @@ function DigitalPass() {
   useEffect(() => {
     const fetchPass = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/applications/pass/${user.id}`);
+        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/applications/pass/${user.id}`);
         setPassData(res.data);
       } catch (err) {
         setError('No approved pass found. Please check your application status.');

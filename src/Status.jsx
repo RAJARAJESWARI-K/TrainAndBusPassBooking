@@ -14,7 +14,7 @@ function Status() {
   useEffect(() => {
     const fetchStatus = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/applications/status/${user.id}`);
+        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/applications/status/${user.id}`);
         setStatusObj(res.data);
       } catch (err) {
         if(err.response && err.response.status === 404) {

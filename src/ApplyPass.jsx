@@ -68,7 +68,7 @@ function ApplyPass() {
     if(file2) formData.append('documents', file2);
 
     try {
-      await axios.post('http://localhost:5000/api/applications/apply', formData, {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/applications/apply`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       navigate('/status');
